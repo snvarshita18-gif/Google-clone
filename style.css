@@ -1,0 +1,805 @@
+﻿/* ============================================================
+   Google Homepage Clone — style.css
+   Pure CSS3 • Flexbox Layout • Responsive
+   ============================================================ */
+/* ---------- CSS Custom Properties (Design Tokens) ---------- */
+:root {
+  --font-primary: "Google Sans", Arial, sans-serif;
+  --color-text: #202124;
+  --color-text-secondary: #5f6368;
+  --color-link: #1a73e8;
+  --color-link-hover: #174ea6;
+  --color-border: #dfe1e5;
+  --color-border-hover: #c6c6c6;
+  --color-bg: #fff;
+  --color-footer-bg: #f2f2f2;
+  --color-footer-border: #dadce0;
+  --color-btn-bg: #f8f9fa;
+  --color-btn-border: #f8f9fa;
+  --color-btn-hover-bg: #e8e8e8;
+  --color-btn-text: #3c4043;
+  --color-search-shadow: rgba(32, 33, 36, 0.28);
+  --color-profile-bg: #1a73e8;
+  --radius-search: 24px;
+  --radius-btn: 4px;
+  --max-search-width: 584px;
+}
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+}
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+/* ---------- Header / Top Navigation ---------- */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--color-bg);
+}
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header__link {
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--color-text);
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+.header__link:hover {
+  text-decoration: underline;
+}
+/* Grid / Apps icon placeholder */
+.header__apps {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.header__apps:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+/* 3×3 dot grid built with CSS */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 3px;
+}
+.apps-grid__dot {
+  width: 4px;
+  height: 4px;
+  background: var(--color-text-secondary);
+  border-radius: 50%;
+}
+/* Profile avatar */
+.header__profile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-profile-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: box-shadow 0.2s ease;
+}
+.header__profile:hover {
+  box-shadow: 0 0 0 6px rgba(26, 115, 232, 0.15);
+}
+/* ---------- Main Content ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  /* push center slightly above true-center, matching real Google */
+  margin-top: -60px;
+}
+/* Google Logo — text-based with per-letter coloring */
+.logo {
+  margin-bottom: 28px;
+  font-family: "Product Sans", "Google Sans", Arial, sans-serif;
+  font-size: 92px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  user-select: none;
+  line-height: 1;
+}
+.logo__letter {
+  display: inline;
+}
+.logo__letter--blue  { color: #4285F4; }
+.logo__letter--red   { color: #EA4335; }
+.logo__letter--yellow { color: #FBBC05; }
+.logo__letter--green { color: #34A853; }
+/* ---------- Search Bar ---------- */
+.search {
+  width: 100%;
+  max-width: var(--max-search-width);
+  margin-bottom: 24px;
+}
+.search__bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-search);
+  padding: 0 14px;
+  background: var(--color-bg);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.search__bar:hover {
+  box-shadow: 0 1px 6px 0 var(--color-search-shadow);
+  border-color: transparent;
+}
+.search__bar:focus-within {
+  box-shadow: 0 1px 6px 0 var(--color-search-shadow);
+  border-color: transparent;
+}
+/* Search icon (left) */
+.search__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  fill: #9aa0a6;
+}
+/* The text input */
+.search__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: transparent;
+  height: 100%;
+}
+.search__input::placeholder {
+  color: #9aa0a6;
+}
+/* Right-side icons inside search bar */
+.search__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 8px;
+}
+.search__action-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 4px;
+  transition: background 0.15s ease;
+}
+.search__action-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.search__action-btn svg {
+  width: 24px;
+  height: 24px;
+}
+/* Vertical divider between mic and lens */
+.search__divider {
+  width: 1px;
+  height: 28px;
+  background: var(--color-border);
+}
+/* ---------- Buttons ---------- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 36px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--color-btn-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover {
+  background: var(--color-btn-hover-bg);
+  border-color: var(--color-btn-hover-bg);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  color: var(--color-text);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+/* ---------- Language offer row ---------- */
+.language-offer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--color-text);
+  text-align: center;
+}
+.language-offer span {
+  color: var(--color-text-secondary);
+}
+.language-offer a {
+  color: var(--color-link);
+  margin: 0 4px;
+  font-weight: 700;
+}
+.language-offer a:hover {
+  text-decoration: underline;
+}
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-footer-bg);
+  border-top: 1px solid var(--color-footer-border);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: auto;
+}
+.footer__top {
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--color-footer-border);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer__links {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.footer__link {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  padding: 0 16px;
+  line-height: 28px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.footer__link:hover {
+  text-decoration: underline;
+}
+/* ---------- Responsive — Tablet ---------- */
+@media (max-width: 768px) {
+  .header {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .header__link {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .logo {
+    font-size: 72px;
+  }
+  .search__bar {
+    height: 42px;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+  }
+  .footer__links {
+    justify-content: center;
+  }
+  .footer__link {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .footer__top {
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+/* ---------- Responsive — Mobile ---------- */
+@media (max-width: 480px) {
+  .header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .header__link {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .header__profile {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .main {
+    margin-top: -30px;
+  }
+  .logo {
+    font-size: 56px;
+    /* ============================================================
+   Google Homepage Clone — style.css
+   Pure CSS3 • Flexbox Layout • Responsive
+   ============================================================ */
+/* ---------- CSS Custom Properties (Design Tokens) ---------- */
+:root {
+  --font-primary: "Google Sans", Arial, sans-serif;
+  --color-text: #202124;
+  --color-text-secondary: #5f6368;
+  --color-link: #1a73e8;
+  --color-link-hover: #174ea6;
+  --color-border: #dfe1e5;
+  --color-border-hover: #c6c6c6;
+  --color-bg: #fff;
+  --color-footer-bg: #f2f2f2;
+  --color-footer-border: #dadce0;
+  --color-btn-bg: #f8f9fa;
+  --color-btn-border: #f8f9fa;
+  --color-btn-hover-bg: #e8e8e8;
+  --color-btn-text: #3c4043;
+  --color-search-shadow: rgba(32, 33, 36, 0.28);
+  --color-profile-bg: #1a73e8;
+  --radius-search: 24px;
+  --radius-btn: 4px;
+  --max-search-width: 584px;
+}
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+}
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+/* ---------- Header / Top Navigation ---------- */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--color-bg);
+}
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header__link {
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--color-text);
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+.header__link:hover {
+  text-decoration: underline;
+}
+/* Grid / Apps icon placeholder */
+.header__apps {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.header__apps:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+/* 3×3 dot grid built with CSS */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 3px;
+}
+.apps-grid__dot {
+  width: 4px;
+  height: 4px;
+  background: var(--color-text-secondary);
+  border-radius: 50%;
+}
+/* Profile avatar */
+.header__profile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-profile-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: box-shadow 0.2s ease;
+}
+.header__profile:hover {
+  box-shadow: 0 0 0 6px rgba(26, 115, 232, 0.15);
+}
+/* ---------- Main Content ---------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  /* push center slightly above true-center, matching real Google */
+  margin-top: -60px;
+}
+/* Google Logo — text-based with per-letter coloring */
+.logo {
+  margin-bottom: 28px;
+  font-family: "Product Sans", "Google Sans", Arial, sans-serif;
+  font-size: 92px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  user-select: none;
+  line-height: 1;
+}
+.logo__letter {
+  display: inline;
+}
+.logo__letter--blue  { color: #4285F4; }
+.logo__letter--red   { color: #EA4335; }
+.logo__letter--yellow { color: #FBBC05; }
+.logo__letter--green { color: #34A853; }
+/* ---------- Search Bar ---------- */
+.search {
+  width: 100%;
+  max-width: var(--max-search-width);
+  margin-bottom: 24px;
+}
+.search__bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-search);
+  padding: 0 14px;
+  background: var(--color-bg);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.search__bar:hover {
+  box-shadow: 0 1px 6px 0 var(--color-search-shadow);
+  border-color: transparent;
+}
+.search__bar:focus-within {
+  box-shadow: 0 1px 6px 0 var(--color-search-shadow);
+  border-color: transparent;
+}
+/* Search icon (left) */
+.search__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  fill: #9aa0a6;
+}
+/* The text input */
+.search__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: transparent;
+  height: 100%;
+}
+.search__input::placeholder {
+  color: #9aa0a6;
+}
+/* Right-side icons inside search bar */
+.search__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 8px;
+}
+.search__action-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 4px;
+  transition: background 0.15s ease;
+}
+.search__action-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.search__action-btn svg {
+  width: 24px;
+  height: 24px;
+}
+/* Vertical divider between mic and lens */
+.search__divider {
+  width: 1px;
+  height: 28px;
+  background: var(--color-border);
+}
+/* ---------- Buttons ---------- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 36px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--color-btn-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover {
+  background: var(--color-btn-hover-bg);
+  border-color: var(--color-btn-hover-bg);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  color: var(--color-text);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+/* ---------- Language offer row ---------- */
+.language-offer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--color-text);
+  text-align: center;
+}
+.language-offer span {
+  color: var(--color-text-secondary);
+}
+.language-offer a {
+  color: var(--color-link);
+  margin: 0 4px;
+  font-weight: 700;
+}
+.language-offer a:hover {
+  text-decoration: underline;
+}
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-footer-bg);
+  border-top: 1px solid var(--color-footer-border);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: auto;
+}
+.footer__top {
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--color-footer-border);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer__links {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.footer__link {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  padding: 0 16px;
+  line-height: 28px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.footer__link:hover {
+  text-decoration: underline;
+}
+/* ---------- Responsive — Tablet ---------- */
+@media (max-width: 768px) {
+  .header {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .header__link {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .logo {
+    font-size: 72px;
+  }
+  .search__bar {
+    height: 42px;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+  }
+  .footer__links {
+    justify-content: center;
+  }
+  .footer__link {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .footer__top {
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+/* ---------- Responsive — Mobile ---------- */
+@media (max-width: 480px) {
+  .header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .header__link {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .header__profile {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .main {
+    margin-top: -30px;
+  }
+  .logo {
+    font-size: 56px;
+  }
+  .search__bar {
+    height: 40px;
+    padding: 0 10px;
+  }
+  .search__input {
+    font-size: 14px;
+  }
+  .buttons {
+    gap: 8px;
+  }
+  .btn {
+    font-size: 12px;
+    padding: 0 12px;
+    height: 32px;
+    line-height: 32px;
+  }
+  .language-offer {
+    font-size: 11px;
+  }
+  .footer__link {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+  }
+  .search__bar {
+    height: 40px;
+    padding: 0 10px;
+  }
+  .search__input {
+    font-size: 14px;
+  }
+  .buttons {
+    gap: 8px;
+  }
+  .btn {
+    font-size: 12px;
+    padding: 0 12px;
+    height: 32px;
+    line-height: 32px;
+  }
+  .language-offer {
+    font-size: 11px;
+  }
+  .footer__link {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

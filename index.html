@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Google homepage clone built with HTML5 and CSS3.">
+  <title>Google</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="header__nav" aria-label="Top navigation">
+      <a href="#" class="header__link">Gmail</a>
+      <a href="#" class="header__link">Images</a>
+      <div class="header__profile" aria-label="Google Account" role="button" tabindex="0">S</div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="hero">
+      <div class="logo" aria-label="Google logo">
+        <span class="logo__letter logo__blue">G</span>
+        <span class="logo__letter logo__red">o</span>
+        <span class="logo__letter logo__yellow">o</span>
+        <span class="logo__letter logo__blue">g</span>
+        <span class="logo__letter logo__green">l</span>
+        <span class="logo__letter logo__red">e</span>
+      </div>
+
+      <form class="search-form" action="#" method="get" role="search">
+        <label class="search-form__group">
+          <span class="visually-hidden">Search</span>
+          <input class="search-form__input" type="search" name="q" placeholder="Search Google or type a URL" aria-label="Search">
+        </label>
+      </form>
+
+      <div class="action-buttons">
+        <button type="submit" class="button button--primary">Google Search</button>
+        <button type="button" class="button button--secondary">I'm Feeling Lucky</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__group footer__group--left">
+      <a href="#">About</a>
+      <a href="#">Advertising</a>
+      <a href="#">Business</a>
+      <a href="#">How Search Works</a>
+    </div>
+    <div class="footer__group footer__group--right">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Settings</a>
+    </div>
+  </footer>
+</body>
+</html>
